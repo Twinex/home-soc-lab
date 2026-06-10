@@ -1,0 +1,27 @@
+# =============================================
+# Kibana Configuration — Home SOC Lab
+# =============================================
+
+server.port: 5601
+server.host: "0.0.0.0"
+server.name: "home-soc-kibana"
+
+# --- Elasticsearch connection ---
+elasticsearch.hosts: ["https://localhost:9200"]
+elasticsearch.serviceAccountToken: "<generate-with-elasticsearch-service-tokens>"
+
+# --- SSL ---
+elasticsearch.ssl.certificateAuthorities: ["/etc/kibana/certs/http_ca.crt"]
+elasticsearch.ssl.verificationMode: certificate
+
+# --- Security ---
+xpack.security.enabled: true
+xpack.encryptedSavedObjects.encryptionKey: "<generate-32-char-random-key>"
+xpack.reporting.encryptionKey: "<generate-32-char-random-key>"
+xpack.security.session.idleTimeout: "1h"
+
+# --- Logging ---
+logging.appenders.file.type: file
+logging.appenders.file.fileName: /var/log/kibana/kibana.log
+logging.appenders.file.layout.type: json
+logging.root.appenders: [default, file]
